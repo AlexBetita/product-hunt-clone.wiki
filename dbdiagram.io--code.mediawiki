@@ -95,6 +95,7 @@ table collections {
   id int [pk, increment]
   title varchar(50) [not null]
   description varchar(150)
+  collectionImageUrl varchar(200)
   by int [not null, ref: > users.id]
   created_at datetime [default: `now()`, not null]
   updated_at datetime [default: `now()`, not null]
