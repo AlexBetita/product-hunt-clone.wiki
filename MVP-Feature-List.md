@@ -25,6 +25,20 @@ Features to be implemented:
   * Allows Logged-in users to edit their full name, headline, website url, and profile image.
 
 ### 3. Create/Post products
+* Only Logged-in users has access to a post button otherwise its disabled or hidden which grants them access to create a product and renders
+  the create product page.
+* Create/Post products renders the create product page.
+  * Create product
+  * Post product renders user to own products page.
+* Own product page allows Logged-in users to:
+  * Create product
+  * Delete product
+  * Edit product
+  * Post product
+* Posted products will have their own page.
+  * Any user can visit a product page
+  * Product page displays the products details, owner, discussions/comments, and upvotes
+  * If Logged-in users own product they have access to an edit button and view count.
 
 ### 4. Create discussions
 
