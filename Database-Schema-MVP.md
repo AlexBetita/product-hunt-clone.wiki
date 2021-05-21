@@ -1,5 +1,5 @@
 ### Database Schema
-![image](https://user-images.githubusercontent.com/77173456/119117701-58e1bf80-b9de-11eb-80cb-96d26d9d362b.png)
+![image](https://user-images.githubusercontent.com/77173456/119122132-0ce54980-b9e3-11eb-93a2-dbcfe5973f32.png)
 
 ### SCHEMA
 
