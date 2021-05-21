@@ -41,6 +41,7 @@ Features to be implemented:
   * If Logged-in users own product they have access to an edit button and view count.
 
 ### 4. Create discussions
+* Only 
 
 ### 5. Search users or products
 
