@@ -7,16 +7,24 @@ Features to be implemented:
 * Log in redirects user back to the home page with authorized permissions.
   * Logged-in users can create, edit, and delete products.
   * Logged-in users can create, edit, and delete discussions.
+  * Logged-in users can create, edit, and delete comments.
+  * Logged-in users can follow and unfollow users or collections.
+  * Logged-in users can upvote or un upvote comments or products.
 * Log out redirects user to home page.
-* All visitors can read discussions.
-* All visitors can view products
-
-* Once logged in:
-  ---TBA
+* All users can read discussions.
+* All users can view products
 
 ### 2. Users have access to a profile page
+* If Logged-in a user can click on their profile icon which has a drop down that has access to my profile, clicking
+  on my profile renders the users profile page.
+* Logged-in users only have access to the profile page if not logged in then renders the sign up page.
+* Profile page has Logged-in users activity displaying products upvoted, followers, following
+* Profile page displays users full name, headline, website url, username, profile image,
+  users created products, created collections and followed collections.
+* Logged-in users can edit their profiles.
+  * Allows Logged-in users to edit their full name, headline, website url, and profile image.
 
-### 3. Create products
+### 3. Create/Post products
 
 ### 4. Create discussions
 
