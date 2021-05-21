@@ -1,0 +1,287 @@
+Full Version without polymorphic association
+
+table users{
+  id int [pk, increment]
+  full_name varchar(40) [not null]
+  username varchar(20) [not null]
+  hashedPassword varbinary [not null]
+  email varchar(320) [not null, unique]
+  headline varchar(40)
+  website varchar(256)
+  profileImage varchar(256)
+  productsViewed int
+  visits int
+  
+  deletedAt datetime
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
+}
+
+table followings{
+  id int [pk, increment]
+  user_id int [not null, ref: < users.id]
+  
+  //polymorphic
+  following_user_id int [ref: > users.id]
+  following_collection_id int [ref: > collections.id]
+  
+  deletedAt datetime
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
+}
+
+
+table products {
+  id int [pk, increment]
+  title varchar(40) [not null]
+  thumbnail varchar(256)
+  description text [not null]
+  user_id int [not null, ref: > users.id]
+  views int
+  
+  deletedAt datetime
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
+}
+
+
+table discussions{
+  id int [pk, increment]
+  discussion varchar [not null]
+  user_id int [not null, ref: > users.id]
+  
+  deletedAt datetime
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
+}
+
+table comments {
+  id int [pk, increment]
+  comment varchar [not null]
+  edited boolean
+  user_id int [not null, ref: > users.id]
+  
+  //polymorphic
+  comment_on_comment_id int [ref: > comments.id]
+  comment_on_product_id int [ref: > products.id]
+  
+  deletedAt datetime
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
+}
+
+table upvotes{
+  id int [pk, increment]
+  user_id int [not null, ref: > users.id]
+  
+  //polymorphic
+  product_id int [ref: - products.id]
+  comment_id int [ref: - comments.id]
+  
+  deletedAt datetime
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
+}
+
+table tags{
+  id int [pk, increment]
+  tag varchar(20) [not null, unique]
+  
+  deletedAt datetime
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
+}
+
+table taggedproducts {
+  id int [pk, increment]
+  product_id int [not null, ref: > products.id]
+  tag_id int [not null, ref: > tags.id]
+  
+  deletedAt datetime
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
+}
+
+table productImages {
+  id int [pk, increment]
+  imageUrl varchar(256) [not null]
+  product_id int [not null, ref: > products.id]
+  
+  deletedAt datetime
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
+}
+
+
+table collections {
+  id int [pk, increment]
+  title varchar(50) [not null]
+  description varchar(150)
+  collectionImageUrl varchar(200)
+  user_id int [not null, ref: > users.id]
+  
+  deletedAt datetime
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
+}
+
+table collectionbridges {
+  id int [pk, increment]
+  product_id int [not null, ref: < products.id]
+  collection_id int [not null, ref: < collections.id]
+  
+  deletedAt datetime
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
+}
+
+
+
+Ref: "taggedproducts"."id" < "taggedproducts"."product_id"
+
+Ref: "discussions"."id" < "discussions"."discussion"
+
+
+
+Full Version With Polymorphic Association
+
+table users{
+  id int [pk, increment]
+  full_name varchar(40) [not null]
+  username varchar(20) [not null]
+  hashedPassword varbinary [not null]
+  email varchar(320) [not null, unique]
+  headline varchar(40)
+  website varchar(256)
+  profileImage varchar(256)
+  productsViewed int
+  visits int
+  
+  deletedAt datetime
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
+}
+
+table followings{
+  id int [pk, increment]
+  user_id int [not null, ref: < users.id]
+  
+  //polymorphic
+  followableId int [not null]
+  followableType string [not null]
+  
+  deletedAt datetime
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
+}
+
+
+table products {
+  id int [pk, increment]
+  title varchar(40) [not null]
+  thumbnail varchar(256)
+  description text [not null]
+  user_id int [not null, ref: > users.id]
+  views int
+  
+  deletedAt datetime
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
+}
+
+
+table discussions{
+  id int [pk, increment]
+  discussion varchar [not null]
+  user_id int [not null, ref: > users.id]
+  
+  deletedAt datetime
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
+}
+
+table comments {
+  id int [pk, increment]
+  comment varchar [not null]
+  edited boolean
+  user_id int [not null, ref: > users.id]
+  
+  //polymorphic
+  commentableId int [not null]
+  commentableType string [not null]
+  
+  deletedAt datetime
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
+}
+
+table upvotes{
+  id int [pk, increment]
+  user_id int [not null, ref: > users.id]
+  
+  //polymorphic
+  upvotableId int [not null]
+  upvotableType string [not null]
+  
+  deletedAt datetime
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
+}
+
+table tags{
+  id int [pk, increment]
+  tag varchar(20) [not null, unique]
+  
+  deletedAt datetime
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
+}
+
+table taggedproducts {
+  id int [pk, increment]
+  product_id int [not null, ref: > products.id]
+  tag_id int [not null, ref: > tags.id]
+  
+  deletedAt datetime
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
+}
+
+table productImages {
+  id int [pk, increment]
+  imageUrl varchar(256) [not null]
+  product_id int [not null, ref: > products.id]
+  
+  deletedAt datetime
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
+}
+
+
+table collections {
+  id int [pk, increment]
+  title varchar(50) [not null]
+  description varchar(150)
+  collectionImageUrl varchar(200)
+  user_id int [not null, ref: > users.id]
+  
+  deletedAt datetime
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
+}
+
+table collectionbridges {
+  id int [pk, increment]
+  product_id int [not null, ref: < products.id]
+  collection_id int [not null, ref: < collections.id]
+  
+  deletedAt datetime
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
+}
+
+
+
+Ref: "taggedproducts"."id" < "taggedproducts"."product_id"
+
+Ref: "discussions"."id" < "discussions"."discussion"
