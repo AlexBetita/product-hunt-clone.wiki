@@ -1,5 +1,5 @@
 ### Database Schema
-![image](https://user-images.githubusercontent.com/77173456/119115408-00112780-b9dc-11eb-8831-c380941010c6.png)
+![image](https://user-images.githubusercontent.com/77173456/119117701-58e1bf80-b9de-11eb-80cb-96d26d9d362b.png)
 
 ### SCHEMA
 
@@ -7,65 +7,101 @@
 |column name    | data type          | constraints  |
 | ------------- |:-------------:| -----:|
 | id    | int | primary key, auto increment|
-| full_name    | int | primary key, auto increment|
+| fullName    | varchar(40) | not null|
 | username     | varchar(20)    |   not null |
 | hashedPassword | varbinary   |    not null |
 |email | varchar(320) | not null, unique|
-|profileImage| varchar(200)| |
+|headline| varchar(40)| |
+|website| varchar(256)| |
+|profileImage| varchar(256)| |
+|productsViewed| int| default 0|
+|visits| int| default 0|
+|deletedAt| datetime| |
 |createdAt| datetime| now(), not null|
 |updatedAt| datetime| now(), not null|
 
-### stories
+### followings
 |column name| data type| constraints|
 |-------|-------|------|
 | id    | int | primary key, auto increment|
-|title| varchar(30)| not null|
-|story| text| not null|
-|liked| int||
-|storyImage| text||
-|views|int||
-|author_id| int| not null|
+|userId| int | not null, FK(references: < users.id)|
+|followableId| int| not null|
+|followableType| int| not null|
+|deletedAt| datetime| |
 |createdAt| datetime| now(), not null|
 |updatedAt| datetime| now(), not null|
 
-* author_id references `users.id`
+* followableId references `users.id` || `collections.id`
+* followableType = `user` || `collection`
 
-### followers
+### products
 |column name| data type| constraints|
 |-------|-------|------|
 | id    | int | primary key, auto increment|
-| follower_user_id| int| not null|
-| following_user_id| int| not null|
+| title| varchar(40)| not null|
+| thumbnail| varchar(256)||
+| description| text |not null|
+|views| int| default 0|
+|userId|int| not null, FK(references: > users.id)|
+|deletedAt| datetime||
 |createdAt| datetime| now(), not null|
 |updatedAt| datetime| now(), not null|
 
-* follower_user_id references `users.id`
-* folowing_user_id references `users.id`
+* userId references `users.id`
+
+### discussions
+|column name| data type| constraints|
+|-------|-------|------|
+| id    | int | primary key, auto increment|
+|discussion| text| not null|
+|userId| int| not null, FK(references > users.id) |
+|deletedAt| datetime||
+|createdAt| datetime| now(), not null|
+|updatedAt| datetime| now(), not null|
+
+* userId references `users.id`
 
 ### comments
 |column name| data type| constraints|
 |-------|-------|------|
 | id    | int | primary key, auto increment|
-|comment| text||
-|edited| boolean||
+|comment| text| not null|
+|edited| boolean|default false|
 |user_id| int| not null|
-|story_id|int| not null|
+|commentableId|int| not null|
+|commentableType|string| not null|
+|deletedAt| datetime||
 |createdAt| datetime| now(), not null|
 |updatedAt| datetime| now(), not null|
 
 * user_id references `users.id`
-* story_id references `stories.id`
+* commentableId references `products.id` || `comments.id` || `discussions.id`
+* commentableType references `product` || `comment` || `discussion`
 
-### storylikes
+### upvotes
 |column name| data type| constraints|
 |-------|-------|------|
 | id    | int | primary key, auto increment|
-|user_id| int| not null|
-|story_id| int| not null |
+|userId| int| not null, FK(references > users.id)|
+|upvoteableId| int| not null |
+|upvoteableType| string| not null |
+|deletedAt| datetime||
 |createdAt| datetime| now(), not null|
 |updatedAt| datetime| now(), not null|
 
-* user_id references `users.id`
-* story_id references `stories.id`
+* userId references `users.id`
+* upvoteableId references `products.id` || `comments.id`
+* upvoteableType references `product` || `comment`
 
+### productImages
+|column name| data type| constraints|
+|-------|-------|------|
+| id    | int | primary key, auto increment|
+|imageUrl| varchar(256)| not null|
+|productId| int| not null, FK(references > products.id)|
+|deletedAt| datetime||
+|createdAt| datetime| now(), not null|
+|updatedAt| datetime| now(), not null|
+
+* productId references `products.id`
 
