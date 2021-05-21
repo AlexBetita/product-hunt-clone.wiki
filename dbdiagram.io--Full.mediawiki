@@ -47,7 +47,7 @@ table products {
 
 table discussions{
   id int [pk, increment]
-  discussion varchar [not null]
+  discussion text[not null]
   userId int [not null, ref: > users.id]
   
   deletedAt datetime
@@ -57,7 +57,7 @@ table discussions{
 
 table comments {
   id int [pk, increment]
-  comment varchar [not null]
+  comment text[not null]
   edited boolean
   userId int [not null, ref: > users.id]
   
@@ -194,7 +194,7 @@ table products {
 
 table discussions{
   id int [pk, increment]
-  discussion varchar [not null]
+  discussion text[not null]
   userId int [not null, ref: > users.id]
   
   deletedAt datetime
@@ -204,7 +204,7 @@ table discussions{
 
 table comments {
   id int [pk, increment]
-  comment varchar [not null]
+  comment text [not null]
   edited boolean
   userId int [not null, ref: > users.id]
   
@@ -222,8 +222,8 @@ table upvotes{
   userId int [not null, ref: > users.id]
   
   //polymorphic
-  upvotableId int [not null]
-  upvotableType string [not null]
+  upvoteableId int [not null]
+  upvoteableType string [not null]
   
   deletedAt datetime
   createdAt datetime [default: `now()`, not null]
