@@ -67,14 +67,14 @@
 | id    | int | primary key, auto increment|
 |comment| text| not null|
 |edited| boolean|default false|
-|user_id| int| not null|
+|userId| int| not null|
 |commentableId|int| not null|
 |commentableType|string| not null|
 |deletedAt| datetime||
 |createdAt| datetime| now(), not null|
 |updatedAt| datetime| now(), not null|
 
-* user_id references `users.id`
+* userId references `users.id`
 * commentableId references `products.id` || `comments.id` || `discussions.id`
 * commentableType references `product` || `comment` || `discussion`
 
