@@ -28,6 +28,9 @@
 ![image](https://user-images.githubusercontent.com/77173456/119267704-9b54f900-bba4-11eb-9ccd-671833e7edc1.png)
 ![image](https://user-images.githubusercontent.com/77173456/119267727-af98f600-bba4-11eb-8228-e02cd03f83cd.png)
 
+### When product is removed
+![image](https://user-images.githubusercontent.com/77173456/119280766-9f563a80-bbe7-11eb-8594-cebf8c3c928d.png)
+
 ### Discussions page
 ![image](https://user-images.githubusercontent.com/77173456/119267821-07376180-bba5-11eb-8fae-de5a269809df.png)
 
