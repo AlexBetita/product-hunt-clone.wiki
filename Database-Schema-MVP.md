@@ -3,6 +3,9 @@
 
 ### SCHEMA
 
+#Todo:
+--Update discussion image to include text message
+
 ### users
 |column name    | data type          | constraints  |
 | ------------- |:-------------:| -----:|
@@ -54,6 +57,7 @@
 |-------|-------|------|
 | id    | int | primary key, auto increment|
 |discussion| varchar(100)| not null|
+|messages| text | |
 |views| int | default 0|
 |userId| int| not null, FK(references > users.id) |
 |deletedAt| datetime||
