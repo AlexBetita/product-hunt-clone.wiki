@@ -1,5 +1,5 @@
 ### Database Schema
-![image](https://user-images.githubusercontent.com/77173456/119122132-0ce54980-b9e3-11eb-93a2-dbcfe5973f32.png)
+![image](https://user-images.githubusercontent.com/77173456/119290595-a4c07e80-bc01-11eb-99dd-2e98f2a01690.png)
 
 ### SCHEMA
 
@@ -53,7 +53,8 @@
 |column name| data type| constraints|
 |-------|-------|------|
 | id    | int | primary key, auto increment|
-|discussion| text| not null|
+|discussion| varchar(100)| not null|
+|views| int | default 0|
 |userId| int| not null, FK(references > users.id) |
 |deletedAt| datetime||
 |createdAt| datetime| now(), not null|
@@ -104,4 +105,14 @@
 |updatedAt| datetime| now(), not null|
 
 * productId references `products.id`
+
+### discussionIndex
+|column name| data type| constraints|
+|-------|-------|------|
+| id    | int | primary key, auto increment|
+|discussion| varchar(100)| not null, unique|
+|discussionId| int| not null, FK(references > products.id)|
+|deletedAt| datetime||
+|createdAt| datetime| now(), not null|
+|updatedAt| datetime| now(), not null|
 
