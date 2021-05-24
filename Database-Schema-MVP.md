@@ -95,8 +95,8 @@
 |updatedAt| datetime| now(), not null|
 
 * userId references `users.id`
-* upvoteableId references `products.id` || `comments.id`
-* upvoteableType references `product` || `comment`
+* upvoteableId references `products.id` || `comments.id` || `discussions.id`
+* upvoteableType references `product` || `comment` || `discussion`
 
 ### productImages
 |column name| data type| constraints|
