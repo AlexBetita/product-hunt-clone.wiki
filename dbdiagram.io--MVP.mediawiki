@@ -1,6 +1,6 @@
 table users{
   id int [pk, increment]
-  fullName varchar(40) [not null]
+  full_name varchar(40) [not null]
   username varchar(20) [not null]
   hashedPassword varbinary [not null]
   email varchar(320) [not null, unique]
@@ -11,21 +11,21 @@ table users{
   visits int
   
   deletedAt datetime
-  createdAt datetime [default: `now()`, not null]
-  updatedAt datetime [default: `now()`, not null]
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
 }
 
 table followings{
   id int [pk, increment]
-  userId int [not null, ref: < users.id]
+  user_id int [not null, ref: < users.id]
   
   //polymorphic
   followableId int [not null]
   followableType string [not null]
   
   deletedAt datetime
-  createdAt datetime [default: `now()`, not null]
-  updatedAt datetime [default: `now()`, not null]
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
 }
 
 
@@ -34,61 +34,70 @@ table products {
   title varchar(40) [not null]
   thumbnail varchar(256)
   description text [not null]
-  userId int [not null, ref: > users.id]
+  user_id int [not null, ref: > users.id]
   views int
   
   deletedAt datetime
-  createdAt datetime [default: `now()`, not null]
-  updatedAt datetime [default: `now()`, not null]
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
 }
 
 
 table discussions{
   id int [pk, increment]
-  discussion text [not null]
-  userId int [not null, ref: > users.id]
+  discussion varchar [not null]
+  views int [default: 0]
+  user_id int [not null, ref: > users.id]
   
   deletedAt datetime
-  createdAt datetime [default: `now()`, not null]
-  updatedAt datetime [default: `now()`, not null]
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
 }
 
 table comments {
   id int [pk, increment]
-  comment text [not null]
+  comment varchar [not null]
   edited boolean
-  userId int [not null, ref: > users.id]
+  user_id int [not null, ref: > users.id]
   
   //polymorphic
   commentableId int [not null]
   commentableType string [not null]
   
   deletedAt datetime
-  createdAt datetime [default: `now()`, not null]
-  updatedAt datetime [default: `now()`, not null]
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
 }
 
 table upvotes{
   id int [pk, increment]
-  userId int [not null, ref: > users.id]
+  user_id int [not null, ref: > users.id]
   
   //polymorphic
-  upvoteableId int [not null]
-  upvoteableType string [not null]
+  upvotableId int [not null]
+  upvotableType string [not null]
   
   deletedAt datetime
-  createdAt datetime [default: `now()`, not null]
-  updatedAt datetime [default: `now()`, not null]
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
 }
 
 
 table productImages {
   id int [pk, increment]
   imageUrl varchar(256) [not null]
-  productId int [not null, ref: > products.id]
+  product_id int [not null, ref: > products.id]
   
   deletedAt datetime
-  createdAt datetime [default: `now()`, not null]
-  updatedAt datetime [default: `now()`, not null]
+  created_at datetime [default: `now()`, not null]
+  updated_at datetime [default: `now()`, not null]
+}
+
+
+
+table searchDiscussion {
+  id int [pk, increment]
+  discussion varchar(100) [not null, unique]
+  discussionId int [not null, ref: - discussions.id]
 }
 
