@@ -43,6 +43,9 @@
 ### Post Discussion page
 ![image](https://user-images.githubusercontent.com/77173456/119267929-7ca33200-bba5-11eb-82f9-61d6b9f588a7.png)
 
+### Edit a discussion page
+![image](https://user-images.githubusercontent.com/77173456/119407842-adfd2a00-bc99-11eb-9c17-823c7b704e83.png)
+
 ### Submitting a product
 ![image](https://user-images.githubusercontent.com/77173456/119266917-862a9b00-bba1-11eb-9ba1-dea39ce1203e.png)
 
